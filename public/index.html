@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Programme Info Server</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Web Development Study Programme</h1>
+    <p>This made-up programme teaches the foundations of building for the web:
+       HTML, CSS, JavaScript and server-side development with Node.js.
+       Use the buttons below to try every API route of this server.</p>
+
+    <section class="buttons">
+      <button data-path="/api/courses">GET /api/courses</button>
+      <button data-path="/api/status">GET /api/status</button>
+      <button data-path="/api/headers">GET /api/headers</button>
+      <button data-path="/api/subscribe" data-method="POST">POST /api/subscribe</button>
+      <button data-path="/api/admin">GET /api/admin</button>
+      <button data-path="/api/stats">GET /api/stats</button>
+      <button data-path="/api/does-not-exist">GET /api/does-not-exist</button>
+    </section>
+
+    <p id="status">Click a button to call the API.</p>
+    <pre id="output"></pre>
+  </main>
+</body>
+</html>
