@@ -10,8 +10,27 @@ const COURSES = Object.freeze([
   { id: 3, title: 'Software Engineering', credits: 5 },
 ]);
 
+// NEW: request counter (our own variable)
+let requestsServed = 0;
+
+// NEW: middleware 1 - logger
+function logger(req, res, next) {
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`);
+  next();
+}
+
+// NEW: middleware 2 - counter
+function counter(req, res, next) {
+  requestsServed++;
+  next();
+}
+
+// NEW: register middleware BEFORE all routes
+app.use(logger);
+app.use(counter);
+
 app.get('/hello', (req, res) => {
-  res.type('text/plain').send("Hello from Mohammad Amin's server");
+  res.type('text/plain').send("Hello from Madineh's server");
 });
 
 app.get('/robots.txt', (req, res) => {
@@ -47,6 +66,11 @@ app.post('/api/subscribe', (req, res) => {
 
 app.get('/api/admin', (req, res) => {
   res.status(403).json({ error: 'Forbidden' });
+});
+
+// NEW: stats route
+app.get('/api/stats', (req, res) => {
+  res.json({ requestsServed });
 });
 
 // 404 fallback (must stay after all routes)
